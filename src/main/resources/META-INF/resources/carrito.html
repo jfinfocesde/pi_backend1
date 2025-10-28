@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Carrito - Librería Online</title>
+  <link rel="stylesheet" href="/CSS/style.css">
+  <link rel="stylesheet" href="/CSS/carrito.css">
+</head>
+<body>
+  <header>
+    <h1>LIBRERÍA ONLINE</h1>
+    <nav>
+      <a href="inicio.html">Inicio</a>
+      <a href="catalogo.html">Catálogo</a>
+      <a href="carrito.html" class="activo">Carrito</a>
+      <a href="login.html">Iniciar Sesión</a>
+      <a href="registro.html">Registrarse</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="carrito-container">
+      <h2>🛒 Tu Carrito de Compras</h2>
+      
+      <div id="carrito-vacio" class="carrito-vacio">
+        <p>Tu carrito está vacío</p>
+        <a href="catalogo.html" class="btn-primary">Ver Catálogo</a>
+      </div>
+
+      <div id="carrito-items" class="carrito-items">
+       
+      </div>
+
+      <div id="carrito-resumen" class="carrito-resumen">
+        <div class="subtotal">
+          <span>Subtotal:</span>
+          <span id="subtotal">COP$ 0</span>
+        </div>
+        <div class="envio">
+          <span>Envío:</span>
+          <span id="envio">COP$ 5.000</span>
+        </div>
+        <div class="total">
+          <span>Total:</span>
+          <span id="total">COP$ 0</span>
+        </div>
+        <button id="btn-comprar" class="btn-comprar">Proceder al Pago</button>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    function formatCOP(amount) {
+      return Number(amount).toLocaleString('es-CO', { style: 'currency', currency: 'COP', minimumFractionDigits: 0 });
+    }
+
+    function actualizarCarrito() {
+      const carrito = JSON.parse(localStorage.getItem('carrito')) || [];
+      const carritoItems = document.getElementById('carrito-items');
+      const carritoVacio = document.getElementById('carrito-vacio');
+      const carritoResumen = document.getElementById('carrito-resumen');
+
+      if (carrito.length === 0) {
+        carritoVacio.style.display = 'block';
+        carritoItems.style.display = 'none';
+        carritoResumen.style.display = 'none';
+        return;
+      }
+
+      carritoVacio.style.display = 'none';
+      carritoItems.style.display = 'block';
+      carritoResumen.style.display = 'block';
+
+      
+      carritoItems.innerHTML = '';
+
+      let subtotal = 0;
+
+   
+      carrito.forEach(item => {
+        const itemTotal = item.precio * item.cantidad;
+        subtotal += itemTotal;
+
+        const itemElement = document.createElement('div');
+        itemElement.className = 'carrito-item';
+        itemElement.innerHTML = `
+          <img src="${item.imagen}" alt="${item.titulo}">
+          <div class="item-detalles">
+            <h3>${item.titulo}</h3>
+            <p class="autor">${item.autor}</p>
+            <p class="precio">${formatCOP(item.precio)}</p>
+          </div>
+          <div class="item-cantidad">
+            <button onclick="cambiarCantidad(${item.id}, ${item.cantidad - 1})">-</button>
+            <span>${item.cantidad}</span>
+            <button onclick="cambiarCantidad(${item.id}, ${item.cantidad + 1})">+</button>
+          </div>
+          <div class="item-total">
+            ${formatCOP(itemTotal)}
+          </div>
+          <div style="display:flex;flex-direction:column;gap:0.25rem;justify-content:center;">
+            <button class="btn-eliminar" onclick="eliminarItem(${item.id})">×</button>
+            <button class="btn-rentar" onclick="rentarLibro(${item.id})">Rentar</button>
+          </div>
+        `;
+
+        carritoItems.appendChild(itemElement);
+      });
+
+      
+   
+      const envio = subtotal > 50000 ? 0 : 5000;
+      const total = subtotal + envio;
+
+      document.getElementById('subtotal').textContent = formatCOP(subtotal);
+      document.getElementById('envio').textContent = formatCOP(envio);
+      document.getElementById('total').textContent = formatCOP(total);
+    }
+
+    function cambiarCantidad(id, nuevaCantidad) {
+      if (nuevaCantidad < 1) return;
+
+      let carrito = JSON.parse(localStorage.getItem('carrito')) || [];
+      const index = carrito.findIndex(item => item.id === id);
+      
+      if (index !== -1) {
+        carrito[index].cantidad = nuevaCantidad;
+        localStorage.setItem('carrito', JSON.stringify(carrito));
+        actualizarCarrito();
+      }
+    }
+
+    function rentarLibro(id) {
+      const carrito = JSON.parse(localStorage.getItem('carrito')) || [];
+      const item = carrito.find(i => i.id === id);
+      if (item && item.pdfPage) {
+        window.location.href = item.pdfPage;
+      } else if (item) {
+        // si no hay pdfPage en el item, intentar construir ruta por id
+        window.location.href = `/pdfs/${item.id}.html`;
+      } else {
+        alert('Libro no encontrado en el carrito');
+      }
+    }
+
+    function eliminarItem(id) {
+      let carrito = JSON.parse(localStorage.getItem('carrito')) || [];
+      carrito = carrito.filter(item => item.id !== id);
+      localStorage.setItem('carrito', JSON.stringify(carrito));
+      actualizarCarrito();
+    }
+
+    document.getElementById('btn-comprar').addEventListener('click', () => {
+      const carrito = JSON.parse(localStorage.getItem('carrito')) || [];
+      if (carrito.length === 0) {
+        alert('Tu carrito está vacío');
+        return;
+      }
+
+    
+      alert('Redirigiendo al proceso de pago...');
+    });
+
+
+    actualizarCarrito();
+  </script>
+</body>
+</html>

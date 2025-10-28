@@ -1,0 +1,80 @@
+/* Background moved to global stylesheet (style.css) */
+
+main {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: calc(100vh - 220px);
+}
+
+.formulario {
+    animation: fadeIn 0.8s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.formulario h2 {
+    text-align: center;
+    margin-bottom: 1.5rem;
+    color: var(--colorPrincipal);
+}
+
+.input-group {
+    position: relative;
+    margin-bottom: 1.2rem;
+}
+
+.input-group span {
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.2rem;
+    color: var(--colorAcento);
+}
+
+.input-group input {
+    padding-left: 2.6rem;
+    height: 44px;
+    font-size: 0.98rem;
+}
+
+.forgot-password {
+    text-align: right;
+    margin: -0.5rem 0 1rem;
+}
+
+.forgot-password a {
+    color: var(--colorAcento);
+    font-size: 0.9rem;
+    text-decoration: none;
+}
+
+.forgot-password a:hover {
+    text-decoration: underline;
+}
+
+.login-options {
+    text-align: center;
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(12,36,43,0.1);
+}
+
+.login-options p {
+    color: var(--colorTexto);
+    font-size: 0.9rem;
+}
+
+.login-options a {
+    color: var(--colorAcento);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.login-options a:hover {
+    text-decoration: underline;
+}

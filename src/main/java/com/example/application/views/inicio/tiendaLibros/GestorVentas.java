@@ -49,7 +49,7 @@ public class GestorVentas {
 
     
     public void mostrarHistorial() {
-        System.out.println("===== Historial de Transacciones =====");
+        System.out.println(" Historial de Transacciones ");
         for (Transaccion t : historial) {
             System.out.println(t);
         }

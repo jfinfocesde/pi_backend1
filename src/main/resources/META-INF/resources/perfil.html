@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Perfil - Librería Online</title>
+    <link rel="stylesheet" href="/CSS/style.css">
+    <script src="/js/auth.js"></script>
+    <style>
+        .profile-container {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 1rem;
+        }
+
+        .transaction-list {
+            margin-top: 2rem;
+        }
+
+        .transaction-card {
+            background: white;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .transaction-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-size: 0.875rem;
+        }
+
+        .badge-rent {
+            background: #e3f2fd;
+            color: #1976d2;
+        }
+
+        .badge-purchase {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>LIBRERÍA ONLINE</h1>
+        <nav>
+            <a href="inicio.html">Inicio</a>
+            <a href="catalogo.html">Catálogo</a>
+            <a href="carrito.html">Carrito</a>
+            <a href="perfil.html" class="activo">Mi Perfil</a>
+        </nav>
+    </header>
+
+    <main>
+        <div class="profile-container">
+            <h2>Mi Perfil</h2>
+            <div id="user-info">
+                <p><strong>Nombre:</strong> <span id="nombre-usuario"></span></p>
+                <p><strong>Email:</strong> <span id="email-usuario"></span></p>
+            </div>
+
+            <div class="transaction-list">
+                <h3>Historial de Transacciones</h3>
+                <div id="transaction-container">
+                    <!-- Las transacciones se cargarán aquí dinámicamente -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Verificar autenticación al cargar la página
+        window.addEventListener('load', async () => {
+            if (!checkAuth()) return;
+            
+            updateNavigation();
+            loadUserInfo();
+            await loadTransactions();
+        });
+
+        function loadUserInfo() {
+            document.getElementById('nombre-usuario').textContent = localStorage.getItem('userName');
+            document.getElementById('email-usuario').textContent = localStorage.getItem('userEmail');
+        }
+
+        async function loadTransactions() {
+            const userId = localStorage.getItem('userId');
+            try {
+                const response = await fetch(`/api/user/${userId}/transactions`);
+                if (response.ok) {
+                    const transactions = await response.json();
+                    displayTransactions(transactions);
+                } else {
+                    throw new Error('Error al cargar transacciones');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                document.getElementById('transaction-container').innerHTML = 
+                    '<p>Error al cargar el historial de transacciones.</p>';
+            }
+        }
+
+        function displayTransactions(transactions) {
+            const container = document.getElementById('transaction-container');
+            if (transactions.length === 0) {
+                container.innerHTML = '<p>No hay transacciones registradas.</p>';
+                return;
+            }
+
+            const transactionsHTML = transactions.map(t => `
+                <div class="transaction-card">
+                    <div class="transaction-header">
+                        <h4>${t.book.title}</h4>
+                        <span class="badge badge-${t.type.toLowerCase()}">${t.type === 'RENT' ? 'Renta' : 'Compra'}</span>
+                    </div>
+                    <p>Fecha: ${new Date(t.transactionDate).toLocaleDateString()}</p>
+                    <p>Monto: ${formatCOP(t.amount)}</p>
+                    ${t.type === 'RENT' ? `<p>Fecha de devolución: ${new Date(t.returnDate).toLocaleDateString()}</p>` : ''}
+                    <p>Estado: ${t.status}</p>
+                </div>
+            `).join('');
+
+            container.innerHTML = transactionsHTML;
+        }
+
+        function formatCOP(amount) {
+            return Number(amount).toLocaleString('es-CO', { 
+                style: 'currency', 
+                currency: 'COP',
+                minimumFractionDigits: 0 
+            });
+        }
+    </script>
+</body>
+</html>

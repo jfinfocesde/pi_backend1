@@ -1,0 +1,497 @@
+:root {
+  /* 🎨 Nueva Paleta de Colores */
+  --colorFondo: #efefe3;
+  --colorSuperficie: #bcb28e;
+  --colorPrincipal: #0c242b;
+  --colorSecundario: #000400;
+  --colorAcento: #a77e61;
+  --colorTexto: #000400;
+  --colorTextoClaro: #efefe3;
+
+  /* Variables de diseño existentes */
+  --espaciado: 1rem;
+  --radio: 0.5rem;
+  --sombraSuave: 0 2px 8px rgba(12, 36, 43, 0.1);
+  --transicion: all 0.3s ease;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background-color: var(--colorFondo);
+  color: var(--colorTexto);
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ====== ENCABEZADO Y NAVEGACIÓN MEJORADOS ====== */
+header {
+  background: linear-gradient(135deg, var(--colorPrincipal) 0%, var(--colorSecundario) 100%);
+  color: var(--colorTextoClaro);
+  padding: calc(var(--espaciado) * 1.5) var(--espaciado);
+  box-shadow: var(--sombraSuave);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+header h1 {
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+  letter-spacing: -0.02em;
+  text-align: center;
+}
+
+nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 0.75rem;
+}
+
+nav a {
+  color: var(--colorTextoClaro);
+  text-decoration: none;
+  padding: 0.5rem 1.25rem;
+  border-radius: calc(var(--radio) * 2);
+  transition: var(--transicion);
+  font-weight: 600;
+  border: 2px solid transparent;
+}
+
+nav a:hover {
+  background-color: var(--colorAcento);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(167, 126, 97, 0.3);
+}
+
+nav a.activo {
+  background-color: var(--colorAcento);
+  border-color: var(--colorTextoClaro);
+}
+
+/* ====== CONTENIDO PRINCIPAL ====== */
+main {
+  padding: calc(var(--espaciado) * 2) var(--espaciado);
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+  flex-grow: 1;
+}
+
+/* ====== COMPONENTES DE FORMULARIO MEJORADOS ====== */
+.formulario {
+  max-width: 500px;
+  margin: 0 auto;
+  background: var(--colorFondo);
+  padding: calc(var(--espaciado) * 1.5);
+  border-radius: calc(var(--radio) * 2);
+  box-shadow: var(--sombraSuave);
+  border: 1px solid var(--colorSuperficie);
+}
+
+input, select {
+  width: 100%;
+  padding: 0.75rem;
+  margin: 0.5rem 0;
+  border: 1px solid var(--colorSuperficie);
+  border-radius: var(--radio);
+  background: var(--colorFondo);
+  color: var(--colorTexto);
+  transition: var(--transicion);
+  font-size: 1rem;
+}
+
+input:focus, select:focus {
+  outline: none;
+  border-color: var(--colorAcento);
+  box-shadow: 0 0 0 3px rgba(167, 126, 97, 0.2);
+}
+
+/* ====== TARJETAS MEJORADAS ====== */
+.tarjetaLibro {
+  border: 1px solid var(--colorSuperficie);
+  border-radius: calc(var(--radio) * 2);
+  padding: calc(var(--espaciado) * 1.25);
+  background: var(--colorFondo);
+  text-align: center;
+  box-shadow: var(--sombraSuave);
+  transition: var(--transicion);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.tarjetaLibro:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(12, 36, 43, 0.15);
+  border-color: var(--colorAcento);
+}
+
+.listaLibros {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: calc(var(--espaciado) * 1.5);
+  align-items: stretch;
+}
+
+/* ====== BOTONES MEJORADOS ====== */
+button {
+  background: linear-gradient(135deg, var(--colorPrincipal) 0%, var(--colorSecundario) 100%);
+  border: none;
+  color: var(--colorTextoClaro);
+  padding: 0.75rem 1.5rem;
+  border-radius: calc(var(--radio) * 2);
+  cursor: pointer;
+  margin-top: 0.75rem;
+  font-weight: 600;
+  transition: var(--transicion);
+  font-size: 1rem;
+  position: relative;
+  overflow: hidden;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(12, 36, 43, 0.3);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+/* ====== LISTAS MEJORADAS ====== */
+.listaCarrito {
+  list-style: none;
+  padding: 0;
+  background: var(--colorFondo);
+  border-radius: calc(var(--radio) * 2);
+  overflow: hidden;
+  box-shadow: var(--sombraSuave);
+}
+
+.listaCarrito li {
+  border-bottom: 1px solid var(--colorSuperficie);
+  padding: 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: var(--transicion);
+}
+
+.listaCarrito li:hover {
+  background-color: rgba(188, 178, 142, 0.1);
+}
+
+.listaCarrito li:last-child {
+  border-bottom: none;
+}
+
+/* ====== PIE DE PÁGINA MEJORADO ====== */
+footer {
+  background: linear-gradient(135deg, var(--colorPrincipal) 0%, var(--colorSecundario) 100%);
+  color: var(--colorTextoClaro);
+  padding: calc(var(--espaciado) * 1.5) var(--espaciado);
+  text-align: center;
+  margin-top: auto;
+  box-shadow: 0 -4px 12px rgba(0, 4, 0, 0.1);
+}
+
+/* ====== MEJORAS RESPONSIVE ====== */
+@media (max-width: 768px) {
+  :root {
+    --espaciado: 0.75rem;
+  }
+  
+  nav {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.5rem;
+  }
+  
+  nav a {
+    width: 100%;
+    text-align: center;
+  }
+  
+  .listaLibros {
+    grid-template-columns: 1fr;
+    gap: var(--espaciado);
+  }
+  
+  .formulario {
+    margin: 0 var(--espaciado);
+    max-width: none;
+  }
+}
+
+@media (max-width: 480px) {
+  main {
+    padding: var(--espaciado);
+  }
+  
+  .tarjetaLibro {
+    padding: var(--espaciado);
+  }
+  
+  button {
+    width: 100%;
+    padding: 1rem;
+  }
+}
+
+/* ====== ESTILOS PARA CATÁLOGO DE LIBROS ====== */
+
+.hero {
+    text-align: center;
+    padding: 2rem 0;
+    margin-bottom: 2rem;
+}
+
+.hero h2 {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+    color: var(--colorPrincipal);
+}
+
+.hero p {
+    font-size: 1.1rem;
+    color: var(--colorTexto);
+}
+
+.filtros-catalogo {
+    margin-bottom: 2rem;
+}
+
+.formulario-filtros {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.formulario-filtros select {
+    padding: 0.5rem;
+    border: 1px solid var(--colorSuperficie);
+    border-radius: var(--radio);
+    background: var(--colorFondo);
+    color: var(--colorTexto);
+    min-width: 200px;
+}
+
+.catalogo-libros h2 {
+    text-align: center;
+    margin-bottom: 1.5rem;
+    color: var(--colorPrincipal);
+}
+
+.libro-contenido {
+    padding: 1rem;
+}
+
+.libro-autor {
+    color: var(--colorAcento);
+    font-style: italic;
+    margin-bottom: 0.5rem;
+}
+
+.libro-descripcion {
+    margin-bottom: 1rem;
+    line-height: 1.4;
+    flex-grow: 1;
+}
+
+.libro-precio {
+    margin-bottom: 1rem;
+}
+
+.precio-actual {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: var(--colorPrincipal);
+}
+
+.libro-rating {
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.estrellas {
+    color: #ffc107;
+}
+
+.valoracion {
+    color: var(--colorTexto);
+    font-size: 0.9rem;
+}
+
+.btn-agregar-carrito {
+    width: 100%;
+    background: linear-gradient(135deg, var(--colorPrincipal) 0%, var(--colorSecundario) 100%);
+    color: var(--colorTextoClaro);
+    border: none;
+    padding: 0.75rem;
+    border-radius: var(--radio);
+    cursor: pointer;
+    font-weight: bold;
+    transition: var(--transicion);
+}
+
+.btn-agregar-carrito:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(12, 36, 43, 0.3);
+}
+
+/* ====== RESPONSIVE ====== */
+@media (max-width: 768px) {
+    .formulario-filtros {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .formulario-filtros select {
+        width: 100%;
+        max-width: 300px;
+    }
+    
+    .hero h2 {
+        font-size: 1.5rem;
+    }
+}
+/* ====== ESTILOS PARA IMÁGENES DE LIBROS ====== */
+
+.libro-imagen {
+    height: 200px;
+    overflow: hidden;
+    border-radius: calc(var(--radio) * 1.5) calc(var(--radio) * 1.5) 0 0;
+    background-color: var(--colorSuperficie);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.libro-imagen img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: var(--transicion);
+}
+
+.tarjetaLibro:hover .libro-imagen img {
+    transform: scale(1.05);
+}
+
+/* ====== MEJORAS RESPONSIVE PARA IMÁGENES ====== */
+@media (max-width: 768px) {
+    .libro-imagen {
+        height: 180px;
+    }
+}
+
+@media (max-width: 480px) {
+    .libro-imagen {
+        height: 160px;
+    }
+}
+
+/* ====== ESTILOS EXISTENTES MANTENIDOS ====== */
+.hero {
+    text-align: center;
+    padding: 2rem 0;
+    margin-bottom: 2rem;
+}
+
+.hero h2 {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+    color: var(--colorPrincipal);
+}
+
+.hero p {
+    font-size: 1.1rem;
+    color: var(--colorTexto);
+}
+
+.filtros-catalogo {
+    margin-bottom: 2rem;
+}
+
+.formulario-filtros {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.formulario-filtros select {
+    padding: 0.5rem;
+    border: 1px solid var(--colorSuperficie);
+    border-radius: var(--radio);
+    background: var(--colorFondo);
+    color: var(--colorTexto);
+    min-width: 200px;
+}
+
+.catalogo-libros h2 {
+    text-align: center;
+    margin-bottom: 1.5rem;
+    color: var(--colorPrincipal);
+}
+
+.libro-contenido {
+    padding: 1rem;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.libro-autor {
+    color: var(--colorAcento);
+    font-style: italic;
+    margin-bottom: 0.5rem;
+}
+
+.libro-descripcion {
+    margin-bottom: 1rem;
+    line-height: 1.4;
+    flex-grow: 1;
+}
+
+.libro-precio {
+    margin-bottom: 1rem;
+}
+
+.precio-actual {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: var(--colorPrincipal);
+}
+
+.btn-agregar-carrito {
+    width: 100%;
+    background: linear-gradient(135deg, var(--colorPrincipal) 0%, var(--colorSecundario) 100%);
+    color: var(--colorTextoClaro);
+    border: none;
+    padding: 0.75rem;
+    border-radius: var(--radio);
+    cursor: pointer;
+    font-weight: bold;
+    transition: var(--transicion);
+    margin-top: auto;
+}
+
+.btn-agregar-carrito:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(12, 36, 43, 0.3);
+}

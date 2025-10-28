@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Inicio - Librería Online</title>
+  <link rel="stylesheet" href="/CSS/style.css">
+  <link rel="stylesheet" href="/CSS/inicio.css">
+</head>
+<body>
+  <header>
+    <h1>LIBRERÍA ONLINE</h1>
+    <nav>
+      <a href="inicio.html" class="activo">Inicio</a>
+      <a href="catalogo.html">Catálogo</a>
+      <a href="carrito.html">Carrito</a>
+      <a href="login.html">Iniciar Sesión</a>
+      <a href="registro.html">Registrarse</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h2>Bienvenido a tu Librería Online</h2>
+      <p>Descubre un mundo de historias, conocimiento y aventuras</p>
+      <div class="hero-buttons">
+        <a href="catalogo.html" class="btn-primary">Ver Catálogo</a>
+        <a href="registro.html" class="btn-secondary">Crear Cuenta</a>
+      </div>
+    </section>
+
+    <section class="featured-books">
+      <h3>Libros Destacados</h3>
+      <div class="book-grid">
+        <div class="book-card">
+          <img src="/imagenes/1984.jpeg" alt="1984">
+          <h4>1984</h4>
+          <p class="author">George Orwell</p>
+          <p class="price">COP$ 45.000</p>
+          <button onclick="location.href='catalogo.html'" class="btn-ver">Ver Detalles</button>
+        </div>
+        <div class="book-card">
+          <img src="/imagenes/Cien%20a%C3%B1os%20de%20soledad%20-%20Gabriel%20Garc%C3%ADa%20M%C3%A1rquez.jpeg" alt="Cien años de soledad">
+          <h4>Cien años de soledad</h4>
+          <p class="author">Gabriel García Márquez</p>
+          <p class="price">COP$ 65.000</p>
+          <button onclick="location.href='catalogo.html'" class="btn-ver">Ver Detalles</button>
+        </div>
+        <div class="book-card">
+          <img src="/imagenes/DonQuijote.jpeg" alt="Don Quijote de la Mancha">
+          <h4>Don Quijote de la Mancha</h4>
+          <p class="author">Miguel de Cervantes</p>
+          <p class="price">COP$ 58.000</p>
+          <button onclick="location.href='catalogo.html'" class="btn-ver">Ver Detalles</button>
+        </div>
+        <div class="book-card">
+          <img src="/imagenes/ORGULLO%20Y%20PREJUICIO%20%E2%98%86%20Jane%20Austen_%20Reino%20Unido,%201813.jpeg" alt="Orgullo y prejuicio">
+          <h4>Orgullo y prejuicio</h4>
+          <p class="author">Jane Austen</p>
+          <p class="price">COP$ 42.000</p>
+          <button onclick="location.href='catalogo.html'" class="btn-ver">Ver Detalles</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="categories">
+      <h3>Categorías Populares</h3>
+      <div class="category-grid">
+        <a href="catalogo.html?categoria=ficcion" class="category-card">
+          <span>📚</span>
+          <h4>Ficción</h4>
+        </a>
+        <a href="catalogo.html?categoria=clasicos" class="category-card">
+          <span>📖</span>
+          <h4>Clásicos</h4>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Animación de aparición al hacer scroll
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.book-card, .category-card').forEach((el) => observer.observe(el));
+  </script>
+</body>
+</html>

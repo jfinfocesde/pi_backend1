@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Registro</title>
+  <link rel="stylesheet" href="/CSS/style.css">
+  <link rel="stylesheet" href="/CSS/registro.css">
+</head>
+<body>
+  <header>
+    <h1>LIBRERÍA ONLINE</h1>
+    <nav>
+      <a href="inicio.html">Inicio</a>
+      <a href="catalogo.html">Catálogo</a>
+      <a href="carrito.html">Carrito</a>
+      <a href="login.html">Iniciar Sesión</a>
+      <a href="registro.html" class="activo">Registrarse</a>
+    </nav>
+  </header>
+
+  <main>
+    <form class="formulario">
+      <h2>📚 Crear tu Cuenta</h2>
+      <div class="input-group">
+        <span>👤</span>
+        <input type="text" id="nombreRegistro" placeholder="Nombre completo" required>
+      </div>
+      <div class="input-group">
+        <span>📧</span>
+        <input type="email" id="correoRegistro" placeholder="Correo electrónico" required>
+      </div>
+      <div class="input-group">
+        <span>🔒</span>
+        <input type="password" id="claveRegistro" placeholder="Contraseña" required>
+      </div>
+      <div class="input-group">
+        <span>📄</span>
+        <input type="text" id="documentoRegistro" placeholder="Documento de identidad">
+      </div>
+      <div class="input-group">
+        <span>🏠</span>
+        <input type="text" id="direccionRegistro" placeholder="Dirección">
+      </div>
+      <button type="button" id="btnRegistrar">Registrarse</button>
+      <p id="resultadoRegistro"></p>
+    </form>
+  </main>
+
+  <script>
+    document.getElementById('btnRegistrar').addEventListener('click', async () => {
+      const nombre = document.getElementById('nombreRegistro').value.trim();
+      const email = document.getElementById('correoRegistro').value.trim();
+      const password = document.getElementById('claveRegistro').value;
+      const resultado = document.getElementById('resultadoRegistro');
+
+      if (!nombre || !email || !password) {
+        resultado.textContent = 'Completa todos los campos obligatorios.';
+        resultado.style.color = 'crimson';
+        return;
+      }
+
+      const emailRegex = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+      if (!emailRegex.test(email)) {
+        resultado.textContent = 'Ingresa un correo válido.';
+        resultado.style.color = 'crimson';
+        return;
+      }
+
+      const usuario = { nombre, email, password };
+
+      try {
+        const resp = await fetch('http://localhost:8080/api/usuarios', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(usuario)
+        });
+
+        if (resp.ok) {
+          resultado.textContent = 'Usuario registrado con éxito.';
+          resultado.style.color = 'green';
+          document.getElementById('nombreRegistro').value = '';
+          document.getElementById('correoRegistro').value = '';
+          document.getElementById('claveRegistro').value = '';
+        } else {
+          let msg = resp.statusText;
+          try { msg = await resp.text(); } catch(e) {}
+          resultado.textContent = 'Error al registrar usuario: ' + (msg || resp.status);
+          resultado.style.color = 'crimson';
+        }
+      } catch (err) {
+        resultado.textContent = 'No se pudo conectar con el servidor.';
+        resultado.style.color = 'crimson';
+      }
+    });
+  </script>
+
+</body>
+</html>

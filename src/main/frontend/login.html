@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Iniciar Sesión</title>
+  <link rel="stylesheet" href="/CSS/style.css">
+  <link rel="stylesheet" href="/CSS/login.css">
+</head>
+<body>
+  <header>
+    <h1>LIBRERÍA ONLINE</h1>
+    <nav>
+      <a href="inicio.html">Inicio</a>
+      <a href="catalogo.html">Catálogo</a>
+      <a href="carrito.html">Carrito</a>
+      <a href="login.html" class="activo">Iniciar Sesión</a>
+      <a href="registro.html">Registrarse</a>
+    </nav>
+  </header>
+
+  <main>
+    <form class="formulario">
+      <h2>🔑 Inicia Sesión</h2>
+      <div class="input-group">
+        <span>📧</span>
+        <input type="email" id="correoLogin" placeholder="Correo electrónico" required>
+      </div>
+      <div class="input-group">
+        <span>🔒</span>
+        <input type="password" id="claveLogin" placeholder="Contraseña" required>
+      </div>
+      <button type="button" id="btnLogin">Entrar</button>
+      <p id="resultadoLogin"></p>
+      <p style="text-align:center; margin-top:1rem;">
+        <a href="recuperar.html">¿Olvidaste tu contraseña?</a>
+      </p>
+    </form>
+  </main>
+  <script src="../JS/logica.js"></script>
+  <script src="../JS/app.js"></script>
+
+</body>
+</html>

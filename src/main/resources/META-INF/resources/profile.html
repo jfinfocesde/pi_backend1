@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Perfil - Mi Aplicación</title>
+    <link rel="stylesheet" href="/CSS/style.css">
+    <link rel="stylesheet" href="/CSS/profile.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/" class="nav-logo">Mi Aplicación</a>
+            <div class="nav-links">
+                <a href="/" class="nav-link">Inicio</a>
+                <a href="/profile.html" class="nav-link active">Mi Perfil</a>
+                <a href="#" id="logoutBtn" class="nav-link">Cerrar Sesión</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="profile-container">
+            <div class="profile-header">
+                <h2>Mi Perfil</h2>
+            </div>
+            <div class="profile-content">
+                <div class="profile-info">
+                    <h3>Información Personal</h3>
+                    <div class="info-group">
+                        <label>Nombre:</label>
+                        <span id="userName">Cargando...</span>
+                    </div>
+                    <div class="info-group">
+                        <label>Correo:</label>
+                        <span id="userEmail">Cargando...</span>
+                    </div>
+                </div>
+                <div class="profile-actions">
+                    <button class="btn btn-secondary" id="editProfileBtn">Editar Perfil</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2025 Mi Aplicación. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Verificar autenticación
+        if (!localStorage.getItem('token')) {
+            window.location.href = '/login.html';
+        }
+
+        // Cargar datos del perfil
+        async function loadProfile() {
+            try {
+                const response = await fetch('/api/usuarios/perfil', {
+                    headers: {
+                        'Authorization': `Bearer ${localStorage.getItem('token')}`
+                    }
+                });
+
+                if (response.ok) {
+                    const userData = await response.json();
+                    document.getElementById('userName').textContent = userData.nombre;
+                    document.getElementById('userEmail').textContent = userData.email;
+                } else {
+                    throw new Error('Error al cargar el perfil');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Error al cargar el perfil');
+            }
+        }
+
+        // Cerrar sesión
+        document.getElementById('logoutBtn').addEventListener('click', () => {
+            localStorage.removeItem('token');
+            window.location.href = '/login.html';
+        });
+
+        // Cargar perfil al iniciar
+        loadProfile();
+    </script>
+</body>
+</html>

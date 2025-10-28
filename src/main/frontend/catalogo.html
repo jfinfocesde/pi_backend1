@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Catálogo de Libros | Librería Online</title>
+  <link rel="stylesheet" href="../frontend/themes/my-app/style.css" />
+</head>
+<body>
+  <header>
+    <h1>Catálogo de Libros</h1>
+    <nav>
+      <a href="inicio.html">Inicio</a>
+      <a href="catalogo.html" class="activo">Catálogo</a>
+  <a href="carrito.html">Carrito <span id="insigniaCarrito" style="display:inline-block; margin-left:6px;"></span></a>
+      <a href="login.html">Iniciar Sesión</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h2>Descubre Nuestra Colección</h2>
+      <p>Explora entre títulos cuidadosamente seleccionados</p>
+    </section>
+
+    <section class="filtros-catalogo">
+      <form class="formulario-filtros">
+        <!-- añadimos ids para mayor fiabilidad -->
+        <select id="selectGenero" aria-label="Filtrar por género">
+          <option value="">Todos los géneros</option>
+          <option value="novela">Novela</option>
+          <option value="ciencia-ficcion">Ciencia Ficción</option>
+          <option value="fantasia">Fantasía</option>
+          <option value="biografia">Biografía</option>
+        </select>
+
+        <select id="selectOrdenar" aria-label="Ordenar por">
+          <option value="">Ordenar por</option>
+          <option value="precio-asc">Precio: Menor a Mayor</option>
+          <option value="precio-desc">Precio: Mayor a Menor</option>
+          <option value="titulo">Título A-Z</option>
+          <option value="autor">Autor A-Z</option>
+        </select>
+      </form>
+    </section>
+
+    <section class="catalogo-libros">
+      <h2>Nuestros Libros Destacados</h2>
+
+      <div class="listaLibros" id="listaLibros">
+
+        <!-- Libro 1 -->
+        <article class="tarjetaLibro"
+                 data-genero="novela"
+                 data-precio="24900"
+                 data-titulo="Cien años de soledad"
+                 data-autor="Gabriel García Márquez">
+          <div class="libro-imagen">
+            <img src="/IMAGENES/Cien años de soledad - Gabriel García Márquez.jpeg" alt="Cien años de soledad">
+          </div>
+          <div class="libro-contenido">
+            <h3>Cien años de soledad</h3>
+            <p class="libro-autor">Gabriel García Márquez</p>
+            <p class="libro-descripcion">La historia de la familia Buendía en Macondo.</p>
+            <div class="libro-precio"><span class="precio-actual">$24.900</span></div>
+            <button class="btn-agregar-carrito">Agregar al Carrito</button>
+          </div>
+        </article>
+
+        <!-- Libro 2 -->
+        <article class="tarjetaLibro"
+                 data-genero="ciencia-ficcion"
+                 data-precio="19900"
+                 data-titulo="1984"
+                 data-autor="George Orwell">
+          <div class="libro-imagen">
+            <img src="/IMAGENES/1984.jpeg" alt="1984">
+          </div>
+          <div class="libro-contenido">
+            <h3>1984</h3>
+            <p class="libro-autor">George Orwell</p>
+            <p class="libro-descripcion">Distopía sobre vigilancia y control social.</p>
+            <div class="libro-precio"><span class="precio-actual">$19.900</span></div>
+            <button class="btn-agregar-carrito">Agregar al Carrito</button>
+          </div>
+        </article>
+
+        <!-- Libro 3 -->
+        <article class="tarjetaLibro"
+                 data-genero="novela"
+                 data-precio="31900"
+                 data-titulo="El Quijote de la Mancha"
+                 data-autor="Miguel de Cervantes">
+          <div class="libro-imagen">
+            <img src="/IMAGENES/DonQuijote.jpeg" alt="El Quijote">
+          </div>
+          <div class="libro-contenido">
+            <h3>El Quijote de la Mancha</h3>
+            <p class="libro-autor">Miguel de Cervantes</p>
+            <p class="libro-descripcion">La obra cumbre de la literatura española.</p>
+            <div class="libro-precio"><span class="precio-actual">$31.900</span></div>
+            <button class="btn-agregar-carrito">Agregar al Carrito</button>
+          </div>
+        </article>
+
+        <!-- Libro 4 -->
+        <article class="tarjetaLibro"
+                 data-genero="novela"
+                 data-precio="22500"
+                 data-titulo="Orgullo y prejuicio"
+                 data-autor="Jane Austen">
+          <div class="libro-imagen">
+            <img src="/IMAGENES/ORGULLO Y PREJUICIO ☆ Jane Austen_ Reino Unido, 1813.jpeg" alt="Orgullo y prejuicio">
+          </div>
+          <div class="libro-contenido">
+            <h3>Orgullo y prejuicio</h3>
+            <p class="libro-autor">Jane Austen</p>
+            <p class="libro-descripcion">Novela clásica sobre amor y sociedad.</p>
+            <div class="libro-precio"><span class="precio-actual">$22.500</span></div>
+            <button class="btn-agregar-carrito">Agregar al Carrito</button>
+          </div>
+        </article>
+
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Librería Online. Todos los derechos reservados.</p>
+  </footer>
+<script src="../frontend/generated/logica.js"></script>
+<script src="../frontend/generated/app.js"></script>
+
+</body>
+</html>

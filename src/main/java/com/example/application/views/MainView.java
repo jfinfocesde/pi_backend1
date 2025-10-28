@@ -4,6 +4,9 @@ import com.example.application.model.Book;
 import com.example.application.model.RentBook;
 import com.example.application.model.SaleBook;
 import com.example.application.service.BookService;
+import com.example.application.util.SessionManager;
+import com.example.application.service.UsuarioService;
+import com.vaadin.flow.server.VaadinSession;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.combobox.ComboBox;
 import com.vaadin.flow.component.button.ButtonVariant;
@@ -26,16 +29,29 @@ import com.vaadin.flow.router.PageTitle;
 public class MainView extends VerticalLayout {
 
     private final BookService bookService;
+    private final UsuarioService usuarioService;
     private final Grid<Book> grid = new Grid<>(Book.class, false);
 
-    public MainView(BookService bookService) {
+    public MainView(BookService bookService, UsuarioService usuarioService) {
         this.bookService = bookService;
+        this.usuarioService = usuarioService;
         setSizeFull();
         addClassName("main-view");
 
         setupGrid();
         add(createCardsLayout(), createForm());
         updateList();
+    }
+
+    private Long getCurrentUserId() {
+        return SessionManager.getCurrentUserId();
+    }
+
+    private void checkUserAuthenticated() {
+        if (!SessionManager.isAuthenticated()) {
+            Notification.show("Por favor inicie sesión para continuar");
+            getUI().ifPresent(ui -> ui.navigate("login.html"));
+        }
     }
 
     private void setupGrid() {
@@ -71,7 +87,14 @@ public class MainView extends VerticalLayout {
                     Notification.show("No disponible");
                     return;
                 }
-                boolean ok = bookService.sellBook(b.getId());
+                
+                Long userId = getCurrentUserId();
+                if (userId == null) {
+                    checkUserAuthenticated();
+                    return;
+                }
+                
+                boolean ok = bookService.sellBook(b.getId(), userId);
                 Notification.show(ok ? "Libro comprado" : "No se pudo comprar");
                 updateList();
                 getUI().ifPresent(ui -> ui.getPage().reload());
@@ -83,13 +106,20 @@ public class MainView extends VerticalLayout {
                     Notification.show("No disponible");
                     return;
                 }
+                
+                Long userId = getCurrentUserId();
+                if (userId == null) {
+                    checkUserAuthenticated();
+                    return;
+                }
+
                 Dialog d = new Dialog();
                 d.add(new com.vaadin.flow.component.html.H5("Días de renta"));
                 IntegerField days = new IntegerField();
                 days.setValue(7);
                 Button confirmar = new Button("Confirmar", ev -> {
                     int dias = days.getValue() == null ? 7 : days.getValue();
-                    boolean ok = bookService.rentBook(b.getId(), dias);
+                    boolean ok = bookService.rentBook(b.getId(), userId, dias);
                     Notification.show(ok ? "Libro rentado" : "No se pudo rentar");
                     d.close();
                     updateList();
@@ -152,7 +182,14 @@ public class MainView extends VerticalLayout {
                 Notification.show("Seleccione un libro para rentar");
                 return;
             }
-            boolean ok = bookService.rentBook(b.getId(), 7);
+
+            Long userId = getCurrentUserId();
+            if (userId == null) {
+                checkUserAuthenticated();
+                return;
+            }
+
+            boolean ok = bookService.rentBook(b.getId(), userId, 7);
             Notification.show(ok ? "Libro rentado" : "No se puede rentar");
             updateList();
         });
@@ -163,7 +200,14 @@ public class MainView extends VerticalLayout {
                 Notification.show("Seleccione un libro para vender");
                 return;
             }
-            boolean ok = bookService.sellBook(b.getId());
+
+            Long userId = getCurrentUserId();
+            if (userId == null) {
+                checkUserAuthenticated();
+                return;
+            }
+
+            boolean ok = bookService.sellBook(b.getId(), userId);
             Notification.show(ok ? "Libro vendido" : "No se puede vender");
             updateList();
         });

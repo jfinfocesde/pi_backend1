@@ -1,0 +1,59 @@
+/* Estilos específicos de la página de perfil */
+.profile-container {
+    max-width: 800px;
+    margin: 2rem auto;
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    overflow: hidden;
+}
+
+.profile-header {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 2rem;
+    text-align: center;
+}
+
+.profile-header h2 {
+    margin: 0;
+}
+
+.profile-content {
+    padding: 2rem;
+}
+
+.profile-info {
+    margin-bottom: 2rem;
+}
+
+.profile-info h3 {
+    margin-bottom: 1.5rem;
+    color: var(--text-color);
+}
+
+.info-group {
+    display: flex;
+    margin-bottom: 1rem;
+    padding: 1rem;
+    background-color: #f8f9fa;
+    border-radius: 4px;
+}
+
+.info-group label {
+    font-weight: 500;
+    width: 120px;
+    color: #666;
+}
+
+.info-group span {
+    color: var(--text-color);
+}
+
+.profile-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border-color);
+}
