@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Recuperar Contraseña</title>
+  <link rel="stylesheet" href="/CSS/style.css">
+  <link rel="stylesheet" href="/CSS/recuperar.css">
+</head>
+<body>
+  <header>
+    <h1>Librería Online</h1>
+    <nav>
+      <a href="inicio.html">Inicio</a>
+      <a href="catalogo.html">Catálogo</a>
+      <a href="carrito.html">Carrito</a>
+      <a href="login.html">Iniciar Sesión</a>
+      <a href="registro.html">Registrarse</a>
+    </nav>
+  </header>
+
+  <main>
+    <form class="formulario">
+      <h2>📧 Recuperar Contraseña</h2>
+      <div class="input-group">
+        <span>📩</span>
+        <input type="email" id="correoRecuperar" placeholder="Correo registrado" required>
+      </div>
+      <button type="button" id="btnRecuperar">Enviar enlace</button>
+      <p id="resultadoRecuperar"></p>
+    </form>
+  </main>
+  <script src="/JS/logica.js"></script>
+  <script src="../JS/app.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Librería - Inicio</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/CSS/style.css">
+    <link rel="stylesheet" href="/CSS/incio.css">
+</head>
+
+<body>
+    <header>
+        <h1>Librería Online</h1>
+        <nav>
+            <a href="inicio.html" class="activo">Inicio</a>
+            <a href="catalogo.html">Catálogo</a>
+            <a href="carrito.html">Carrito</a>
+            <a href="login.html">Iniciar Sesión</a>
+            <a href="registro.html">Registrarse</a>
+        </nav>
+    </header>
+
+    <main>
+        
+        <section class="hero-inicio">
+            <div class="hero-texto">
+                <h2>Bienvenido a la Librería 📚</h2>
+                <p>Compra o renta tus libros favoritos de manera rápida y sencilla.</p>
+                <button onclick="location.href='catalogo.html'">Explorar Catálogo</button>
+            </div>
+        </section>
+
+        
+        <section class="beneficios">
+            <h2>¿Por qué elegirnos?</h2>
+            <div class="beneficios-grid">
+                <div class="beneficio">
+                    <h3>📦 Envíos rápidos</h3>
+                    <p>Recibe tu pedido en pocos días sin complicaciones.</p>
+                </div>
+                <div class="beneficio">
+                    <h3>💲 Mejores precios</h3>
+                    <p>Encuentra descuentos y promociones exclusivas.</p>
+                </div>
+                <div class="beneficio">
+                    <h3>📖 Variedad</h3>
+                    <p>Desde clásicos hasta las últimas novedades.</p>
+                </div>
+            </div>
+        </section>
+
+        <div id="resultadoInicio" class="resultado" aria-live="polite"></div>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Librería Online</p>
+    </footer>
+    
+    <script src="../frontend/generated/logica.js"></script>
+</body>
+
+</html>

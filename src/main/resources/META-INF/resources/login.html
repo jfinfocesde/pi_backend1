@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar Sesión - Mi Aplicación</title>
+    <link rel="stylesheet" href="/CSS/style.css">
+    <link rel="stylesheet" href="/CSS/login.css">
+</head>
+<body>
+    <header>
+        <h1>LIBRERÍA ONLINE</h1>
+        <nav>
+            <a href="inicio.html">Inicio</a>
+            <a href="catalogo.html">Catálogo</a>
+            <a href="carrito.html">Carrito</a>
+            <a href="login.html" class="activo">Iniciar Sesión</a>
+            <a href="registro.html">Registrarse</a>
+        </nav>
+    </header>
+
+    <main>
+        <form class="formulario" id="loginForm">
+            <h2>🔐 Iniciar Sesión</h2>
+
+            <div class="input-group">
+                <span>📧</span>
+                <input type="email" id="email" placeholder="Correo electrónico" required>
+            </div>
+
+            <div class="input-group">
+                <span>🔒</span>
+                <input type="password" id="password" placeholder="Contraseña" required>
+            </div>
+
+            <button type="button" id="btnLogin">Iniciar Sesión</button>
+            <p id="resultadoLogin"></p>
+            <p style="text-align:center; margin-top:0.8rem;">
+                ¿No tienes una cuenta? <a href="registro.html">Regístrate aquí</a>
+            </p>
+        </form>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2025 Mi Aplicación. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('btnLogin').addEventListener('click', async () => {
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value;
+            const resultado = document.getElementById('resultadoLogin');
+
+            if (!email || !password) {
+                resultado.textContent = 'Completa el correo y la contraseña.';
+                resultado.style.color = 'crimson';
+                return;
+            }
+
+            try {
+                const resp = await fetch('/api/auth/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password })
+                });
+
+                if (resp.ok) {
+                    const data = await resp.json();
+                    // Store user data in localStorage
+                    // Store user data in localStorage for UI purposes
+                    sessionStorage.setItem('userId', data.userId);
+                    sessionStorage.setItem('userName', data.nombre);
+                    sessionStorage.setItem('userEmail', data.email);
+                    sessionStorage.setItem('isLoggedIn', 'true');
+                    
+                    resultado.textContent = 'Inicio de sesión correcto.';
+                    resultado.style.color = 'green';
+                    // Redirect to catalog
+                    setTimeout(() => {
+                        // Redirect to previous page if available, otherwise to catalog
+                        const returnUrl = sessionStorage.getItem('returnUrl') || 'catalogo.html';
+                        sessionStorage.removeItem('returnUrl'); // Clear it after use
+                        window.location.href = returnUrl;
+                    }, 700);
+                } else {
+                    const error = await resp.json();
+                    resultado.textContent = 'Error: ' + (error.error || 'credenciales inválidas');
+                    resultado.style.color = 'crimson';
+                }
+            } catch (err) {
+                resultado.textContent = 'No se pudo conectar con el servidor.';
+                resultado.style.color = 'crimson';
+            }
+        });
+
+        // Check if user is already logged in
+        window.addEventListener('load', () => {
+            if (sessionStorage.getItem('isLoggedIn') === 'true') {
+                const returnUrl = sessionStorage.getItem('returnUrl') || 'catalogo.html';
+                sessionStorage.removeItem('returnUrl');
+                window.location.href = returnUrl;
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+/* Background moved to global stylesheet (style.css) */
+/* page-specific layout remains below */
+
+
+.formulario {
+  animation: slideIn 0.8s ease;
+  margin-top: 1rem;
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.formulario h2 {
+  text-align: center;
+  margin-bottom: 1rem;
+  color: var(--colorPrincipal);
+}
+
+.input-group {
+  position: relative;
+}
+
+.input-group span {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.2rem;
+  color: var(--colorAcento);
+}
+
+.input-group input {
+  padding-left: 2.6rem;
+  height: 44px;
+  font-size: 0.98rem;
+}
+
+main {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(100vh - 220px);
+}

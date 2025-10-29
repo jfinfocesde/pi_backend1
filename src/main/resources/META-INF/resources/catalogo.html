@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Catálogo - Librería Online</title>
+  <link rel="stylesheet" href="/CSS/style.css">
+  <link rel="stylesheet" href="/CSS/catalogo.css">
+  <script src="/js/auth.js"></script>
+</head>
+<body>
+  <header>
+    <h1>LIBRERÍA ONLINE</h1>
+    <nav>
+      <a href="inicio.html">Inicio</a>
+      <a href="catalogo.html" class="activo">Catálogo</a>
+      <a href="carrito.html">Carrito</a>
+      <a href="login.html">Iniciar Sesión</a>
+      <a href="registro.html">Registrarse</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="catalogo-container">
+      <aside class="filtros">
+        <h3>Filtros</h3>
+        <div class="filtro-grupo">
+          <h4>Categorías</h4>
+          <div id="filtros-categorias">
+            <!-- Las categorías se generan dinámicamente desde los datos de libros -->
+          </div>
+        </div>
+        <div class="filtro-grupo">
+          <h4>Precio</h4>
+          <div class="rango-precio">
+            <input type="range" id="precio" min="0" max="100000" step="1000" value="70000">
+            <span id="precio-valor"></span>
+          </div>
+        </div>
+        <button id="aplicar-filtros" class="btn-filtrar">Aplicar Filtros</button>
+      </aside>
+
+      <section class="productos">
+        <div class="productos-header">
+          <h2>Catálogo de Libros</h2>
+          <div class="ordenar">
+            <label for="ordenar">Ordenar por:</label>
+            <select id="ordenar">
+              <option value="relevancia">Relevancia</option>
+              <option value="precio-bajo">Precio: Menor a Mayor</option>
+              <option value="precio-alto">Precio: Mayor a Menor</option>
+              <option value="nombre">Nombre</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="productos-grid" class="productos-grid">
+          <!-- Los productos se cargarán dinámicamente aquí -->
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    // Make sure auth.js is loaded before defining books
+    if (typeof checkAuth !== 'function') {
+        console.error('Error: auth.js no está cargado correctamente');
+    }
+    
+    // Datos de ejemplo - En producción, estos vendrían de una API
+    window.libros = [
+      {
+        id: 1,
+        titulo: '1984',
+        autor: 'George Orwell',
+        descripcion: 'Distopía clásica que explora vigilancia, totalitarismo y manipulación del lenguaje.',
+        precio: 45000,
+        imagen: '/imagenes/1984.jpeg',
+        categoria: 'ficcion',
+        pdfPage: '/pdfs/1984.html'
+      },
+      {
+        id: 2,
+        titulo: 'Cien años de soledad',
+        autor: 'Gabriel García Márquez',
+        descripcion: 'Saga familiar mágica situada en Macondo; obra cumbre del realismo mágico latinoamericano.',
+        precio: 65000,
+        imagen: '/imagenes/Cien%20a%C3%B1os%20de%20soledad%20-%20Gabriel%20Garc%C3%ADa%20M%C3%A1rquez.jpeg',
+        categoria: 'ficcion',
+        pdfPage: '/pdfs/cien_anos.html'
+      },
+      {
+        id: 3,
+        titulo: 'Don Quijote de la Mancha',
+        autor: 'Miguel de Cervantes',
+        descripcion: 'Clásico de la literatura española que mezcla aventura y reflexión sobre la locura y la realidad.',
+        precio: 58000,
+        imagen: '/imagenes/DonQuijote.jpeg',
+        categoria: 'clasicos',
+        pdfPage: '/pdfs/don_quijote.html'
+      },
+      {
+        id: 4,
+        titulo: 'Orgullo y prejuicio',
+        autor: 'Jane Austen',
+        descripcion: 'Novela romántica y social que aborda costumbres, matrimonio y malentendidos en la Inglaterra del s. XIX.',
+        precio: 42000,
+        imagen: '/imagenes/ORGULLO%20Y%20PREJUICIO%20%E2%98%86%20Jane%20Austen_%20Reino%20Unido,%201813.jpeg',
+        categoria: 'clasicos',
+        pdfPage: '/pdfs/orgullo_prejuicio.html'
+      }
+    ];
+
+    function formatCOP(amount) {
+      return Number(amount).toLocaleString('es-CO', { style: 'currency', currency: 'COP', minimumFractionDigits: 0 });
+    }
+
+    function prettifyCategory(key) {
+      // Replace dashes/underscores and capitalize words
+      return key.replace(/[-_]/g, ' ').split(' ').map(w => w.charAt(0).toUpperCase()+w.slice(1)).join(' ');
+    }
+
+    function renderCategoryFilters() {
+      const container = document.getElementById('filtros-categorias');
+      const categories = Array.from(new Set(libros.map(l => l.categoria)));
+      container.innerHTML = '';
+      categories.forEach(cat => {
+        const id = `cat-${cat}`;
+        const label = document.createElement('label');
+        const input = document.createElement('input');
+        input.type = 'checkbox';
+        input.name = 'categoria';
+        input.value = cat;
+        input.id = id;
+        label.appendChild(input);
+        label.appendChild(document.createTextNode(' ' + prettifyCategory(cat)));
+        container.appendChild(label);
+      });
+    }
+
+    function mostrarLibros(librosToShow) {
+      const grid = document.getElementById('productos-grid');
+      grid.innerHTML = '';
+
+      librosToShow.forEach(libro => {
+        const card = document.createElement('div');
+        card.className = 'producto-card';
+        // Agregar el atributo data-pdf-url para accederlo desde auth.js
+        card.innerHTML = `
+          <img src="${libro.imagen}" alt="${libro.titulo}">
+          <h3>${libro.titulo}</h3>
+          <p class="autor">${libro.autor}</p>
+          <p class="desc">${libro.descripcion}</p>
+          <p class="precio">${formatCOP(libro.precio)}</p>
+          <div style="display:flex;gap:0.5rem;margin-top:0.75rem;">
+              <button onclick="agregarAlCarrito(${libro.id})" class="btn-agregar" type="button">
+              Agregar al Carrito
+            </button>
+              <button onclick="event.preventDefault(); rentarLibro(${libro.id});" class="btn-rentar" type="button">
+              Rentar
+            </button>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    // Inicializar la página
+    renderCategoryFilters();
+
+    // Si la URL contiene ?categoria=..., pre-selecciona esa categoría
+    const params = new URLSearchParams(window.location.search);
+    const initialCat = params.get('categoria');
+
+    if (initialCat) {
+      // marcar checkbox correspondiente si existe
+      const checkbox = document.querySelector(`input[name="categoria"][value="${initialCat}"]`);
+      if (checkbox) checkbox.checked = true;
+      // mostrar solo libros de esa categoría al cargar
+      mostrarLibros(libros.filter(l => l.categoria === initialCat));
+    } else {
+      mostrarLibros(libros);
+    }
+
+    // Ajustar dinámicamente el rango de precio a los datos
+    const precioRange = document.getElementById('precio');
+    const precioValor = document.getElementById('precio-valor');
+    const maxPrice = Math.max(...libros.map(l => l.precio));
+    // redondear al siguiente millar para mejor UX
+    const maxRounded = Math.ceil(maxPrice / 1000) * 1000;
+    precioRange.max = maxRounded;
+    precioRange.value = maxRounded;
+    precioValor.textContent = formatCOP(precioRange.value);
+
+    // Evento para el rango de precio
+    precioRange.addEventListener('input', function(e) {
+      precioValor.textContent = formatCOP(e.target.value);
+    });
+
+    // Evento para aplicar filtros
+    document.getElementById('aplicar-filtros').addEventListener('click', function() {
+      const precioMax = Number(document.getElementById('precio').value);
+      const categorias = Array.from(document.querySelectorAll('input[name="categoria"]:checked'))
+        .map(input => input.value);
+
+      const librosFiltrados = libros.filter(libro => 
+        libro.precio <= precioMax && 
+        (categorias.length === 0 || categorias.includes(libro.categoria))
+      );
+
+      mostrarLibros(librosFiltrados);
+    });
+
+    // Evento para ordenar
+    document.getElementById('ordenar').addEventListener('change', function(e) {
+      const librosOrdenados = [...libros];
+      switch(e.target.value) {
+        case 'precio-bajo':
+          librosOrdenados.sort((a, b) => a.precio - b.precio);
+          break;
+        case 'precio-alto':
+          librosOrdenados.sort((a, b) => b.precio - a.precio);
+          break;
+        case 'nombre':
+          librosOrdenados.sort((a, b) => a.titulo.localeCompare(b.titulo));
+          break;
+      }
+      mostrarLibros(librosOrdenados);
+    });
+
+    function agregarAlCarrito(id) {
+      // Obtener el carrito actual del localStorage o crear uno nuevo
+      let carrito = JSON.parse(localStorage.getItem('carrito')) || [];
+      
+      // Buscar el libro
+      const libro = window.libros.find(l => l.id === id);
+      if (libro) {
+        // Verificar si el libro ya está en el carrito
+        const itemExistente = carrito.find(item => item.id === id);
+        if (itemExistente) {
+          itemExistente.cantidad++;
+        } else {
+          carrito.push({...libro, cantidad: 1});
+        }
+        
+        // Guardar el carrito actualizado
+        localStorage.setItem('carrito', JSON.stringify(carrito));
+        
+        // Mostrar mensaje de éxito
+        alert('Libro agregado al carrito');
+      }
+    }
+  </script>
+</body>
+</html>

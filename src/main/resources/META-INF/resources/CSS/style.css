@@ -1,0 +1,181 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+
+:root {
+
+  --colorFondo: #efefe3;
+  --colorSuperficie: #bcb28e;
+  --colorPrincipal: #0c242b;
+  --colorSecundario: #000400;
+  --colorAcento: #a77e61;
+  --colorTexto: #000400;
+  --colorTextoClaro: #efefe3;
+
+
+  --espaciado: 1rem;
+  --radio: 0.5rem;
+  --sombraSuave: 0 2px 8px rgba(12, 36, 43, 0.1);
+  --transicion: all 0.3s ease;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  background: linear-gradient(135deg, rgba(12,36,43,0.45), rgba(167,126,97,0.18)), url('/imagenes/wallhaven-xe1kpl_1920x1080.png') no-repeat center center/cover;
+  background-attachment: fixed;
+  color: var(--colorTexto);
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+
+header {
+  background: linear-gradient(135deg, var(--colorPrincipal) 0%, var(--colorSecundario) 100%);
+  color: var(--colorTextoClaro);
+  padding: calc(var(--espaciado) * 1.5) var(--espaciado);
+  box-shadow: var(--sombraSuave);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+header h1 {
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+  letter-spacing: -0.02em;
+  text-align: center;
+}
+
+nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 0.75rem;
+}
+
+nav a {
+  color: var(--colorTextoClaro);
+  text-decoration: none;
+  padding: 0.5rem 1.25rem;
+  border-radius: calc(var(--radio) * 2);
+  transition: var(--transicion);
+  font-weight: 600;
+  border: 2px solid transparent;
+}
+
+nav a:hover {
+  background-color: var(--colorAcento);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(167, 126, 97, 0.3);
+}
+
+nav a.activo {
+  background-color: var(--colorAcento);
+  border-color: var(--colorTextoClaro);
+}
+
+
+main {
+  padding: calc(var(--espaciado) * 2) var(--espaciado);
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+  flex-grow: 1;
+}
+
+
+.formulario {
+  max-width: 420px;
+  margin: 3rem auto;
+  background: rgba(255,255,255,0.96);
+  padding: calc(var(--espaciado) * 1.5);
+  border-radius: calc(var(--radio) * 2);
+  box-shadow: 0 8px 30px rgba(12,36,43,0.12);
+  border: 1px solid rgba(12,36,43,0.06);
+}
+
+input, select {
+  width: 100%;
+  padding: 0.9rem;
+  margin: 0.6rem 0;
+  border: 1px solid rgba(12,36,43,0.08);
+  border-radius: calc(var(--radio) * 1.2);
+  background: #ffffff;
+  color: var(--colorTexto);
+  transition: var(--transicion);
+  font-size: 1rem;
+}
+
+input:focus, select:focus {
+  outline: none;
+  border-color: var(--colorAcento);
+  box-shadow: 0 0 0 3px rgba(167, 126, 97, 0.2);
+}
+
+
+button {
+  background: linear-gradient(135deg, var(--colorPrincipal) 0%, var(--colorAcento) 100%);
+  border: none;
+  color: var(--colorTextoClaro);
+  padding: 0.95rem 1.5rem;
+  border-radius: calc(var(--radio) * 2);
+  cursor: pointer;
+  margin-top: 0.9rem;
+  font-weight: 700;
+  transition: var(--transicion);
+  font-size: 1rem;
+  position: relative;
+  overflow: hidden;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(12, 36, 43, 0.3);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+
+@media (max-width: 768px) {
+  :root {
+    --espaciado: 0.75rem;
+  }
+  
+  nav {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.5rem;
+  }
+  
+  nav a {
+    width: 100%;
+    text-align: center;
+  }
+  
+  .formulario {
+    margin: 0 var(--espaciado);
+    max-width: none;
+  }
+}
+
+@media (max-width: 480px) {
+  main {
+    padding: var(--espaciado);
+  }
+  
+  button {
+    width: 100%;
+    padding: 1rem;
+  }
+}
